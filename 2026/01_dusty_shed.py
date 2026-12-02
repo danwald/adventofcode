@@ -19,3 +19,5 @@ if __name__ == "__main__":
         == 193050
     )
     assert main(tuple_from_file("data/01_01.data")) == 182499840
+    x = main(tuple_from_file("data/01_01.data"), rank=-3)
+    assert main(tuple_from_file("data/01_01.data"), rank=-3) == 138043584
