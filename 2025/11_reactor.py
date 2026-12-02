@@ -26,7 +26,7 @@ def get_paths(ad: AdjDict, key: str, end: str = "out") -> list[list[str]]:
                 paths = ans[:]
                 continue
             search.append(path)
-        print(paths)
+    print(paths, len(paths))
     return paths
 
 
