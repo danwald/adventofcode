@@ -1,7 +1,7 @@
 from collections import Counter
 from operator import mul, itemgetter
 from functools import reduce
-from utils.io import tuple_from_file
+from utils.io import str_from_file
 
 
 def main(input: str, rank: int = 3) -> int:
@@ -18,6 +18,6 @@ if __name__ == "__main__":
         main("57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76", rank=-3)
         == 193050
     )
-    assert main(tuple_from_file("data/01_01.data")) == 182499840
-    x = main(tuple_from_file("data/01_01.data"), rank=-3)
-    assert main(tuple_from_file("data/01_01.data"), rank=-3) == 138043584
+    assert main(str_from_file("data/01_01.data")) == 182499840
+    x = main(str_from_file("data/01_01.data"), rank=-3)
+    assert main(str_from_file("data/01_01.data"), rank=-3) == 138043584
