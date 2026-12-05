@@ -1,4 +1,5 @@
 from itertools import cycle
+from utils.io import str_from_file
 
 
 def way(seq="roygbv"):
@@ -23,7 +24,12 @@ def main(way, program: str, **kwargs) -> int:
     return moves
 
 
+def dist_dict(way) -> dict[str, str]:
+    return {}
+
+
 if __name__ == "__main__":
     assert main(way(), "roygbv") == 11
     assert main(way(), "vbgyor") == 30
     assert main(way(), "vvvvvv") == 35
+    assert main(way(), str_from_file("data/02_02.data")) == 3568
