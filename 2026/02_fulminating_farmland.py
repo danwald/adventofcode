@@ -25,7 +25,14 @@ def main(way, program: str, **kwargs) -> int:
 
 
 def dist_dict(way) -> dict[str, str]:
-    return {}
+    d = {}
+    while (cur := next(way)) not in d:
+        k = cur
+        val = [k]
+        while (cur := next(way)) != k:
+            val.append(cur)
+        d[k] = "".join(val)
+    return d
 
 
 if __name__ == "__main__":
@@ -33,3 +40,5 @@ if __name__ == "__main__":
     assert main(way(), "vbgyor") == 30
     assert main(way(), "vvvvvv") == 35
     assert main(way(), str_from_file("data/02_02.data")) == 3568
+    dd = dist_dict(way())
+    print(dd)
