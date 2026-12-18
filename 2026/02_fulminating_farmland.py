@@ -1,6 +1,15 @@
 from itertools import cycle
 from utils.io import str_from_file
 
+from dataclasses import dataclass
+from collections import Counter
+
+
+@dataclass
+class LongestResult:
+    program: str
+    distance: int
+
 
 def way(seq="roygbv"):
     return cycle(seq)
@@ -11,6 +20,17 @@ def go_till(way, point) -> int:
     while next(way) != point:
         count += 1
     return count + 1  # get the last move which exits the loop
+
+
+def furtherest(dd: dict[str, str], program, start: str = "r") -> LongestResult:
+    program_counts = Counter(program)
+    cur = start
+    result = LongestResult("", 0)
+    while len(result.program) != len(program):
+        cur_count = program_counts[cur]
+        result.program = "".join(result.program, cur * cur_count)
+        result.distance += cur_count
+    return result
 
 
 def main(way, program: str, **kwargs) -> int:
