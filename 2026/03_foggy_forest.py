@@ -39,8 +39,26 @@ def get_forest(in_str: str) -> list[str]:
     return ret
 
 
+def get_squares(x: int, y: int, forest: list[str]) -> Square | None:
+    return None
+
+
+def clean_squares(squares: list[Square]) -> list[Square]:
+    ret = []
+    for square in squares:
+        if square and square not in ret:
+            ret.append(square)
+    return ret
+
+
 def main(*args, **kwargs) -> bool:
-    print(get_forest(args[0]))
+    forest = get_forest(args[0])
+    squares: list[Square] = []
+    for row in range(len(forest)):
+        for col in range(len(forest[row])):
+            squares.append(get_squares(col, row, forest))
+        squares = clean_squares(squares)
+        print(len(squares))
     return True
 
 
