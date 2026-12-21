@@ -9,37 +9,67 @@ class Point:
 
 @dataclass(frozen=True)
 class Square:
-    points: list[Point]
-
-    def _post_init(self):
-        if len(self.points) != 4:
-            raise ValueError(f"A square has 4 points not {len(self.points)}")
-        for p1 in self.points:
-            for p2 in self.points:
-                if p1 == p2:
-                    continue
-                if p1.x != p2.x or p1.y != p2.y:
-                    raise ValueError(
-                        f"Your points {p1}, {p2} arent aligned to be a square"
-                    )
-        self.points.sort()
+    top_left: Point
+    side_len: int
 
 
-def get_forest(in_str: str) -> list[str]:
-    ret: list[str] = []
-    buf = ""
-    for ch in in_str:
-        match ch:
-            case "#" | ".":
-                buf += ch
-            case _:
-                if buf:
-                    ret.append(buf[:])
-                    buf = ""
-    return ret
+@dataclass(frozen=True)
+class Forest:
+    data: list[str]
+
+    @classmethod
+    def read_forest(cls, in_str: str, tree="#", ground="."):
+        ret: list[str] = []
+        buf = ""
+        for ch in in_str:
+            match ch:
+                case "#" | ".":
+                    buf += ch
+                case _:
+                    if buf:
+                        ret.append(buf[:])
+                        buf = ""
+        return cls(ret)
+
+    @property
+    def is_tree(col: int, row: int, tree="#") -> bool:
+        try:
+            return self.data[row][col] == tree
+        except IndexError:
+            return False
+
+    @property
+    def is_square(self, row: int, col: int, side_len: int) -> bool:
+        for ri, ci in (
+            (row, col),
+            (0, col + side_len),
+            (row + side_len, 0),
+            (row + side_len, col + side_len),
+        ):
+            if not self.is_tree(ri, ci):
+                return False
+        return True
+
+    @property
+    def max_side_len(self) -> int:
+        return min(self.rows, self.cols)
+
+    @property
+    def rows(self) -> int:
+        return len(self.data)
+
+    @property
+    def cols(self) -> int:
+        return len(self.data[0])
 
 
-def get_squares(x: int, y: int, forest: list[str]) -> Square | None:
+def get_squares(x: int, y: int, forest: list[str], tree="#") -> list[Square] | None:
+    if not forest.is_tree(x, y):
+        return None
+    for cur_size in range(forest.max_side_len, 1):
+        if forest.is_square(x, y, cur_size):
+
+        
     return None
 
 
@@ -52,13 +82,14 @@ def clean_squares(squares: list[Square]) -> list[Square]:
 
 
 def main(*args, **kwargs) -> bool:
-    forest = get_forest(args[0])
+    forest = Forest.read_forest(args[0])
     squares: list[Square] = []
-    for row in range(len(forest)):
-        for col in range(len(forest[row])):
+    for row in range(forest.rows):
+        for col in range(forest.cols):
+
             squares.append(get_squares(col, row, forest))
-        squares = clean_squares(squares)
-        print(len(squares))
+    squares = clean_squares(squares)
+    print(len(squares))
     return True
 
 
