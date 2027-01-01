@@ -70,77 +70,95 @@ def get_squares(x: int, y: int, forest: Forest, tree: str = "#") -> set[Square]:
     return squares
 
 
-def main(*args, **kwargs) -> bool:
+def main(*args, **kwargs) -> int:
     forest: Forest = Forest.read_forest(args[0])
     squares: set[Square] = set()
     for row in range(forest.rows):
         for col in range(forest.cols):
             squares.update(get_squares(col, row, forest))
-    print(len(squares))
-    return True
+    return len(squares)
 
 
 # one square
 if __name__ == "__main__":
-    assert main(
-        """
+    assert (
+        main(
+            """
 #...#
 .....
 .....
 .....
 #...#
     """
+        )
+        == 1
     )
 
-    assert main(
-        """
+    assert (
+        main(
+            """
 .#..#
 .....
 .....
 .#..#
 .....
 """
+        )
+        == 1
     )
 
-assert main(
-    """
+assert (
+    main(
+        """
 .....
 .....
 .##..
 .##..
 .....
     """
+    )
+    == 1
 )
 
 
-assert main(
-    """
+assert (
+    main(
+        """
 #.###
 .##.#
 ##.##
 .#.#.
 .##.#
     """
+    )
+    == 1
 )
 # 2 squares
-assert main(
-    """
+assert (
+    main(
+        """
 #..#
 .##.
 .##.
 #..#    """
+    )
+    == 2
 )
-assert main(
-    """
+assert (
+    main(
+        """
  #...#
 .....
 ..#.#
 .....
 #.#.#   """
+    )
+    == 2
 )
 
-assert main(
-    """
+assert (
+    main(
+        """
   #...#..
 .......
 ..#...#
@@ -148,34 +166,45 @@ assert main(
 #...#..
 .......
 ..#...#  """
+    )
+    == 2
 )
 
-assert main(
-    """
+assert (
+    main(
+        """
   .##..
 .##.#
 .....
 #.##.
 ..##.  """
+    )
+    == 2
 )
 
 
 # 5 squares
-assert main(
-    """
+assert (
+    main(
+        """
 #.#.#
 .....
 #.#.#
 .....
 #.#.#
     """
-)  # 30 squares
-assert main(
-    """
+    )
+    == 5
+)
+assert (
+    main(
+        """
     #####
 #####
 #####
 #####
 #####
     """
+    )
+    == 30
 )
