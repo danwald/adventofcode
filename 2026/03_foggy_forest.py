@@ -37,14 +37,14 @@ class Forest:
         except IndexError:
             return False
 
-    def is_square(self, row: int, col: int, side_len: int) -> bool:
-        for ri, ci in (
-            (row, col),
-            (0, col + side_len),
-            (row + side_len, 0),
-            (row + side_len, col + side_len),
+    def is_square(self, col: int, row: int, side_len: int) -> bool:
+        for ci, ri in (
+            (col, row),
+            (col, row + side_len),
+            (col + side_len, row),
+            (col + side_len, row + side_len),
         ):
-            if not self.is_tree(ri, ci):
+            if not self.is_tree(ci, ri):
                 return False
         return True
 
@@ -61,12 +61,12 @@ class Forest:
         return len(self.data[0])
 
 
-def get_squares(x: int, y: int, forest: Forest, tree: str = "#") -> set[Square]:
+def get_squares(col: int, row: int, forest: Forest, tree: str = "#") -> set[Square]:
     squares: set[Square] = set()
-    if forest.is_tree(x, y):
-        for cur_size in range(forest.max_side_len, 1):
-            if forest.is_square(x, y, cur_size):
-                squares.add(Square(Point(x, y), cur_size))
+    if forest.is_tree(col, row):
+        for cur_size in range(1, forest.max_side_len):
+            if forest.is_square(col, row, cur_size):
+                squares.add(Square(Point(col, row), cur_size))
     return squares
 
 
