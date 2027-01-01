@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from utils.io import str_from_file
 
 
 @dataclass(frozen=True)
@@ -208,3 +209,5 @@ assert (
     )
     == 30
 )
+
+assert (result := main(str_from_file("data/03_01.data"))) == 275, result
